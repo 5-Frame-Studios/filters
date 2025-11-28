@@ -1,0 +1,29 @@
+{
+  "description": "Converts MP4 videos into playable in-game video screens for Minecraft Bedrock Edition using flipbook textures and entity properties",
+  "version": "1.0.0",
+  "author": "Filter System",
+  "filters": [
+    {
+      "runWith": "python",
+      "script": "./main.py",
+      "name": "Video Player",
+      "description": "Processes MP4 files and generates complete BP/RP with entities, textures, and scripts for in-game video playback"
+    }
+  ],
+  "settings": {
+    "log_level": "INFO",
+    "input_path": "data/video_player/videos",
+    "config_path": "data/video_player/config.json",
+    "defaults": {
+      "resolution": 128,
+      "fps": 20,
+      "loop": false,
+      "max_texture_height": 4096,
+      "include_audio": true,
+      "ticks_per_frame": 1
+    },
+    "supported_formats": [".mp4", ".webm", ".mov", ".avi", ".mkv"],
+    "ffmpeg_path": null,
+    "ffprobe_path": null
+  }
+}
