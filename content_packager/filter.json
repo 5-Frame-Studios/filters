@@ -1,7 +1,7 @@
 {
     "description": "Content Packager for Minecraft Bedrock Marketplace submission. Packages Resource Packs, Behavior Packs, and Add-Ons according to marketplace guidelines with proper folder structure, manifest generation, and CLI interface for user input.",
     "version": "1.0.0",
-    "author": "Filter System",
+    "author": "5 Frame Studios",
     "filters": [
         {
             "runWith": "python",
