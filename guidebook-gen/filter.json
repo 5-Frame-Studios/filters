@@ -1,7 +1,7 @@
 {
     "description": "Advanced guidebook generator with comprehensive frontmatter support including interactive elements, page versioning, form fields, and property system integration. Converts markdown documents to structured guidebook JSON for Minecraft Bedrock Edition.",
     "version": "2.0.0",
-    "author": "Filter System",
+    "author": "5 Frame Studios",
     "filters": [
         {
             "runWith": "python",

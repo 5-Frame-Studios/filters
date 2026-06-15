@@ -1,7 +1,7 @@
 {
     "description": "Automatically applies and increments version numbers in Minecraft Bedrock Edition manifest files. Updates version in header, resource/data modules, and dependencies with UUIDs. Features comprehensive error handling, logging, and validation.",
     "version": "1.1.0",
-    "author": "Filter System",
+    "author": "5 Frame Studios",
     "filters": [
         {
             "runWith": "python",

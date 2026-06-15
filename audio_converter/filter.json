@@ -1,7 +1,7 @@
 {
     "description": "Converts various audio formats to .ogg files for Minecraft Bedrock Edition. Supports multiple input formats including .mp3, .m4a, .aac, .flac, and .aiff. Skips .wav files since both WAV and OGG are acceptable outputs. Features batch processing, quality control, and advanced audio type detection. Uses pydub for audio processing - no external ffmpeg installation required. Works like the Blockbench filter - finds files with glob patterns and replaces originals with converted files. Includes intelligent caching to skip unchanged files.",
     "version": "1.0.0",
-    "author": "Filter System",
+    "author": "5 Frame Studios",
     "filters": [
         {
             "runWith": "python",
