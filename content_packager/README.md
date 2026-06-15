@@ -9,6 +9,32 @@ A Regolith filter for packaging Minecraft Bedrock content for marketplace submis
 - **Non-Destructive**: Creates packaged content without modifying original project files
 - **Environment Variables**: Uses Regolith environment variables for proper integration
 
+## Automatic / CI mode
+
+The packager runs unattended when `auto_mode` is enabled, so it can be used in
+GitHub Actions without a TTY. In `auto_mode` no prompt ever blocks on stdin:
+every value is resolved from settings (or a saved default, or the prompt's
+fallback). Provide the content metadata up front via filter settings:
+
+```json
+{
+  "filter": "content_packager",
+  "settings": {
+    "auto_mode": true,
+    "content_name": "My Add-On",
+    "content_author": "5 Frame Studios",
+    "content_type": "addon",
+    "acronym": "MYAO",
+    "content_version": "1.0.0",
+    "min_engine_version": "1.20.0"
+  }
+}
+```
+
+If required assets are missing in `auto_mode`, packaging fails (returns false)
+instead of prompting, so CI surfaces the problem rather than shipping an
+incomplete pack. The CLI `--auto` flag enables the same behavior for local runs.
+
 ## Features
 
 - **Interactive CLI Interface**: Prompts for user input when needed, similar to the example you provided
