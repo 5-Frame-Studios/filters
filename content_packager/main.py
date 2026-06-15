@@ -218,7 +218,25 @@ class ContentPackager:
             return []
     
     def get_user_input(self, prompt: str, input_type: str = "input", choices: List[str] = None, default: Any = None) -> Any:
-        """Get user input with validation."""
+        """Get user input with validation.
+
+        In auto_mode (e.g. CI), never block on stdin: resolve every prompt from
+        its supplied default (or the first choice) so the packager can run
+        unattended. Settings should provide the real values up front.
+        """
+        if self.settings.get('auto_mode', False):
+            if input_type == "confirm":
+                return bool(default) if default is not None else False
+            if input_type == "choice":
+                if default is not None and (not choices or default in choices):
+                    return default
+                return choices[0] if choices else default
+            # plain "input"
+            if default is not None and default != "":
+                return default
+            self.log(f"auto_mode: no value for required prompt '{prompt}', using empty string", "WARNING")
+            return ""
+
         while True:
             try:
                 if input_type == "input":
@@ -271,21 +289,21 @@ class ContentPackager:
         # Load user defaults first
         self.load_user_defaults()
         
-        # Get content name
-        default_name = self.get_default_value('last_content_name')
+        # Get content name (explicit setting wins, then saved default)
+        default_name = self.settings.get('content_name') or self.get_default_value('last_content_name')
         name = self.get_user_input("Enter content name", default=default_name)
-        
+
         # Get description
-        default_description = self.get_default_value('last_description')
+        default_description = self.settings.get('content_description') or self.get_default_value('last_description')
         description = self.get_user_input("Enter content description", default=default_description)
-        
+
         # Get author
-        default_author = self.get_default_value('last_author')
+        default_author = self.settings.get('content_author') or self.get_default_value('last_author')
         author = self.get_user_input("Enter author name", default=default_author)
-        
+
         # Get content type
         content_types = [ct.value for ct in ContentType]
-        default_content_type = self.get_default_value('last_content_type', self.settings.get('default_content_type', 'addon'))
+        default_content_type = self.settings.get('content_type') or self.get_default_value('last_content_type', self.settings.get('default_content_type', 'addon'))
         content_type_str = self.get_user_input(
             "Select content type",
             "choice",
@@ -295,7 +313,7 @@ class ContentPackager:
         content_type = ContentType(content_type_str)
         
         # Get acronym (for folder naming)
-        default_acronym = self.get_default_value('last_acronym')
+        default_acronym = self.settings.get('acronym') or self.get_default_value('last_acronym')
         if not default_acronym:
             default_acronym = name[:self.settings.get('folder_name_limit', 10)].replace(' ', '_').upper()
         
@@ -310,11 +328,11 @@ class ContentPackager:
             self.log(f"Acronym truncated to: {acronym}", "WARNING")
         
         # Get version
-        default_version = self.get_default_value('last_version', "1.0.0")
+        default_version = self.settings.get('content_version') or self.get_default_value('last_version', "1.0.0")
         version = self.get_user_input("Enter version", default=default_version)
-        
+
         # Get minimum engine version
-        default_min_engine = self.get_default_value('last_min_engine_version', "1.20.0")
+        default_min_engine = self.settings.get('min_engine_version') or self.get_default_value('last_min_engine_version', "1.20.0")
         min_engine_version = self.get_user_input("Enter minimum engine version", default=default_min_engine)
         
         return ContentInfo(
